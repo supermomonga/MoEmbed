@@ -9,7 +9,9 @@ var repoRoot = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(GetScriptPath
 
 var skip = new HashSet<string>() {
     "gyazo",
-    "nanoo" // It conflicts with zhdk.ch.
+    "nanoo", // It conflicts with zhdk.ch.
+    "twitter",
+    "x",
 };
 var nameMap = new Dictionary<string, string>()
 {

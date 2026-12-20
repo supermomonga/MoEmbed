@@ -25,8 +25,8 @@ namespace MoEmbed.Models.Metadata
         => GetRequestContext(new Uri(url));
 
         [Test]
-        [Arguments("https://gyazo.com/7dd82fe03e109f4a9db9074831b4c65b")]
-        [Arguments("https://i.gyazo.com/7dd82fe03e109f4a9db9074831b4c65b.jpg")]
+        [Arguments("https://gyazo.com/e3442098ae7b87f1657867d7e7972497")]
+        [Arguments("https://i.gyazo.com/e3442098ae7b87f1657867d7e7972497.png")]
         public async Task ImageResourceTypeTest(string url)
         {
             var rm = new GyazoMetadata() { Url = url.ToUri() };
@@ -53,8 +53,8 @@ namespace MoEmbed.Models.Metadata
         }
 
         [Test]
-        [Arguments("https://gyazo.com/b3c9e70fc041a500f3c8d83dd01bc614")]
-        [Arguments("https://i.gyazo.com/b3c9e70fc041a500f3c8d83dd01bc614.gif")]
+        [Arguments("https://gyazo.com/0401dca87f395182f49a7eb47ffa32d9")]
+        [Arguments("https://i.gyazo.com/0401dca87f395182f49a7eb47ffa32d9.gif")]
         public async Task VideoResourceTypeTest(string url)
         {
             var mp = new GyazoMetadataProvider();

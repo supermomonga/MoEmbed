@@ -1376,28 +1376,6 @@ namespace MoEmbed.Providers
     }
 
     /// <summary>
-    /// Handles oEmbed request for <see href="http://www.x.com/" />.
-    /// </summary>
-    public sealed partial class XMetadataProvider : OEmbedProxyMetadataProvider, IMetadataProvider
-    {
-        private static readonly Regex _UriPattern = new Regex(@"^(https://x\.com/|https://x\.com/.*/status/|https://.*\.x\.com/.*/status/)");
-
-        /// <inheritdoc />
-        public override IEnumerable<string> GetSupportedHostNames()
-        {
-            yield return "x.com";
-        }
-
-        /// <inheritdoc />
-        public override bool CanHandle(Uri uri)
-            => _UriPattern.IsMatch(uri.ToString());
-
-        /// <inheritdoc />
-        protected override Uri GetProviderUriFor(ConsumerRequest request)
-            => GetProviderUriCore("https://publish.x.com/oembed", request);
-    }
-
-    /// <summary>
     /// Handles oEmbed request for <see href="https://wokwi.com" />.
     /// </summary>
     public sealed partial class WokwiMetadataProvider : OEmbedProxyMetadataProvider, IMetadataProvider
@@ -7523,28 +7501,6 @@ namespace MoEmbed.Providers
     }
 
     /// <summary>
-    /// Handles oEmbed request for <see href="http://www.twitter.com/" />.
-    /// </summary>
-    public sealed partial class TwitterMetadataProvider : OEmbedProxyMetadataProvider, IMetadataProvider
-    {
-        private static readonly Regex _UriPattern = new Regex(@"^(https://twitter\.com/|https://twitter\.com/.*/status/|https://.*\.twitter\.com/.*/status/)");
-
-        /// <inheritdoc />
-        public override IEnumerable<string> GetSupportedHostNames()
-        {
-            yield return "twitter.com";
-        }
-
-        /// <inheritdoc />
-        public override bool CanHandle(Uri uri)
-            => _UriPattern.IsMatch(uri.ToString());
-
-        /// <inheritdoc />
-        protected override Uri GetProviderUriFor(ConsumerRequest request)
-            => GetProviderUriCore("https://publish.twitter.com/oembed", request);
-    }
-
-    /// <summary>
     /// Handles oEmbed request for <see href="https://spyke.social" />.
     /// </summary>
     public sealed partial class SpykeMetadataProvider : OEmbedProxyMetadataProvider, IMetadataProvider
@@ -8429,7 +8385,6 @@ namespace MoEmbed.Providers
             yield return typeof(ByzartMetadataProvider);
             yield return typeof(EvervizMetadataProvider);
             yield return typeof(TrycliMetadataProvider);
-            yield return typeof(XMetadataProvider);
             yield return typeof(WokwiMetadataProvider);
             yield return typeof(AppforcestudioMetadataProvider);
             yield return typeof(PasteryMetadataProvider);
@@ -8700,7 +8655,6 @@ namespace MoEmbed.Providers
             yield return typeof(SynthesiaMetadataProvider);
             yield return typeof(BumperMetadataProvider);
             yield return typeof(StreamableMetadataProvider);
-            yield return typeof(TwitterMetadataProvider);
             yield return typeof(SpykeMetadataProvider);
             yield return typeof(FramerateMetadataProvider);
             yield return typeof(NaturalatlasMetadataProvider);

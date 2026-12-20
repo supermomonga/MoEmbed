@@ -11,6 +11,7 @@ namespace MoEmbed.Providers
 
         [Test]
         [Arguments("https://twitter.com/Interior/status/463440424141459456")]
+        [Arguments("https://x.com/Interior/status/463440424141459456")]
         public async Task CanHandleTest_True(string uri)
             => await Assert.That(new TwitterMetadataProvider().CanHandle(new ConsumerRequest(new Uri(uri)))).IsTrue();
 
@@ -24,13 +25,15 @@ namespace MoEmbed.Providers
         #region GetMetadata
 
         [Test]
-        [Arguments("https://twitter.com/Interior/status/463440424141459456")]
-        public async Task GetMetadataTest_Success(string uri)
+        [Arguments("https://twitter.com/Interior/status/463440424141459456", "463440424141459456")]
+        [Arguments("https://x.com/Interior/status/463440424141459456", "463440424141459456")]
+        public async Task GetMetadataTest_Success(string uri, string expectedStatusId)
         {
             var result = new TwitterMetadataProvider().GetMetadata(new ConsumerRequest(new Uri(uri)));
             await Assert.That(result).IsTypeOf<TwitterMetadata>();
             var m = (TwitterMetadata)result;
             await Assert.That(m.Url).IsEqualTo(uri);
+            await Assert.That(m.StatusId).IsEqualTo(expectedStatusId);
             await Assert.That(m.Data).IsNull();
         }
 

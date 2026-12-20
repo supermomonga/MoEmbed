@@ -59,7 +59,7 @@ namespace MoEmbed.Models.Metadata
         // TODO: Removed due to HTTP 404 [Arguments("http://d.pr/i/sYDF7v.png", EmbedDataTypes.SingleImage)]
         [Arguments("http://imgur.com/GBfaPnJ.png", EmbedDataTypes.SingleImage)]
         [Arguments("https://www.springin.org/wp-content/uploads/2022/06/%E3%83%9E%E3%82%A6%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF.mp3", EmbedDataTypes.SingleAudio)]
-        [Arguments("https://gyazo.com/7dd82fe03e109f4a9db9074831b4c65b", EmbedDataTypes.MixedContent)]
+        [Arguments("https://gyazo.com/e3442098ae7b87f1657867d7e7972497", EmbedDataTypes.MixedContent)]
         public async Task ResourceTypeTest(string url, EmbedDataTypes type)
         {
             var rm = new UnknownMetadata() { Url = url.ToUri() };

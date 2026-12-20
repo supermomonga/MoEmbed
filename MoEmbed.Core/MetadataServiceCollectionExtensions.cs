@@ -1,4 +1,3 @@
-﻿using System.Linq;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,11 +11,6 @@ namespace MoEmbed
     /// </summary>
     public static class MetadataServiceCollectionExtensions
     {
-        static System.Type[] IgnoredMetadataProvierTypes = {
-            typeof(TwitterMetadataProvider),
-            typeof(XMetadataProvider),
-        };
-
         /// <summary>
         /// Adds <see cref="ServiceDescriptor" /> s of the <see cref="IMetadataProvider" /> in the
         /// <see cref="N:MoEmbed.Providers" /> namespace to the specified <see
@@ -37,11 +31,10 @@ namespace MoEmbed
             services.Add(new ServiceDescriptor(typeof(IMetadataProvider), typeof(GyazoMetadataProvider), ServiceLifetime.Singleton));
             services.Add(new ServiceDescriptor(typeof(IMetadataProvider), typeof(MastodonMetadataProvider), ServiceLifetime.Singleton));
             services.Add(new ServiceDescriptor(typeof(IMetadataProvider), typeof(MisskeyMetadataProvider), ServiceLifetime.Singleton));
-            services.Add(new ServiceDescriptor(typeof(IMetadataProvider), typeof(TwitterExperimentalMetadataProvider), ServiceLifetime.Singleton));
+            services.Add(new ServiceDescriptor(typeof(IMetadataProvider), typeof(TwitterMetadataProvider), ServiceLifetime.Singleton));
 
             foreach (var t in OEmbedProxyMetadataProvider.CreateKnownHandlerTypes())
             {
-                if (IgnoredMetadataProvierTypes.Contains(t)) continue;
                 services.Add(new ServiceDescriptor(typeof(IMetadataProvider), t, ServiceLifetime.Singleton));
             }
 
