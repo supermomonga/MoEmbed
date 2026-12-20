@@ -73,5 +73,41 @@ namespace MoEmbed.Models.Metadata
             await Assert.That(data.MetadataImage.Thumbnail.Url).IsEqualTo(expectedProfileImageUrl);
             await Assert.That(data.Description).IsEqualTo(expectedDescription);
         }
+
+        [Test]
+        [Arguments(
+            "https://video.twimg.com/amplify_video/2103661029830045696/vid/avc1/3840x2026/gWuTqRj13mjZk1Ir.mp4?tag=29",
+            "https://video.fxtwitter.com/amplify_video/2103661029830045696/vid/avc1/3840x2026/gWuTqRj13mjZk1Ir.mp4?tag=29")]
+        [Arguments(
+            "https://video-s.twimg.com/amplify_video/123/vid/avc1/1280x720/abc.mp4",
+            "https://video.fxtwitter.com/amplify_video/123/vid/avc1/1280x720/abc.mp4")]
+        [Arguments(
+            "https://pbs.twimg.com/media/FlDtq9fakAIHeKj.jpg?name=orig",
+            "https://pbs.twimg.com/media/FlDtq9fakAIHeKj.jpg?name=orig")]
+        public async Task ToFxTwitterVideoUrlTest(string input, string expected)
+        {
+            await Assert.That(TwitterMetadata.ToFxTwitterVideoUrl(input)).IsEqualTo(expected);
+        }
+
+        [Test]
+        public async Task VideoFetchTest()
+        {
+            const long tweetId = 2103662195196535182L;
+            var uri = $"https://x.com/realDonaldTrump/status/{tweetId}";
+            var target = new TwitterMetadataProvider().GetMetadata(
+                new ConsumerRequest(new Uri(uri)));
+
+            var data = await target.FetchAsync(
+                            new RequestContext(
+                                new MetadataService(),
+                                new ConsumerRequest(new Uri(uri))));
+
+            await Assert.That(data.Medias.Count).IsEqualTo(1);
+            await Assert.That(data.Medias[0].Type).IsEqualTo(MediaTypes.Video);
+            await Assert.That(data.Medias[0].Location).IsEqualTo(
+                "https://x.com/realDonaldTrump/status/2103662195196535182/video/1");
+            await Assert.That(data.Medias[0].RawUrl).IsEqualTo(
+                "https://video.fxtwitter.com/amplify_video/2103661029830045696/vid/avc1/3840x2026/gWuTqRj13mjZk1Ir.mp4?tag=29");
+        }
     }
 }

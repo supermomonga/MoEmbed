@@ -191,6 +191,7 @@ namespace MoEmbed.Models.Metadata
                 "video" or "gif" => MediaTypes.Video,
                 _ => MediaTypes.Image,
             };
+            var rawUrl = type == MediaTypes.Video ? ToFxTwitterVideoUrl(m.Url) : m.Url;
 
             return new Media()
             {
@@ -201,12 +202,36 @@ namespace MoEmbed.Models.Metadata
                     Width = m.Width,
                     Height = m.Height,
                 },
-                RawUrl = m.Url,
+                RawUrl = rawUrl,
                 Location = m.Id != null && mediaLocations.TryGetValue(m.Id, out var location) && !string.IsNullOrEmpty(location)
                     ? location
                     : statusUrl,
                 RestrictionPolicy = policy,
             };
+        }
+
+        /// <summary>
+        /// Rewrites a <c>video.twimg.com</c> URL to the FxTwitter video proxy URL.
+        /// </summary>
+        /// <remarks>
+        /// <c>video.twimg.com</c> rejects requests whose <c>Referer</c> is not a Twitter/X
+        /// domain with 403, which happens when consumers embed the URL in a browser page.
+        /// The FxTwitter media host serves the same video without that restriction.
+        /// </remarks>
+        internal static string ToFxTwitterVideoUrl(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+            {
+                return url;
+            }
+
+            if (!string.Equals(uri.Host, "video.twimg.com", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(uri.Host, "video-s.twimg.com", StringComparison.OrdinalIgnoreCase))
+            {
+                return url;
+            }
+
+            return "https://video.fxtwitter.com" + uri.PathAndQuery;
         }
     }
 }
